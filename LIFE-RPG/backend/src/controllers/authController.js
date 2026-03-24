@@ -11,8 +11,8 @@ function signToken(userId) {
 }
 
 const RegisterSchema = z.object({
-  email: z.string().email(),
-  username: z.string().min(2).max(30),
+  email: z.string().trim().email(),
+  username: z.string().trim().min(2).max(30),
   password: z.string().min(8).max(72),
   timezoneOffsetMinutes: z.number().int().optional(),
 });
@@ -58,7 +58,7 @@ async function register(req, res, next) {
 }
 
 const LoginSchema = z.object({
-  email: z.string().email(),
+  email: z.string().trim().email(),
   password: z.string().min(1),
   timezoneOffsetMinutes: z.number().int().optional(),
 });

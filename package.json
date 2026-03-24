@@ -1,0 +1,13 @@
+{
+  "name": "yeah-desktop-root",
+  "private": true,
+  "description": "The LIFE RPG app lives in the LIFE-RPG folder. Run npm scripts here—they forward into LIFE-RPG.",
+  "scripts": {
+    "dev": "npm run dev --prefix LIFE-RPG",
+    "dev:backend": "npm run dev:backend --prefix LIFE-RPG",
+    "dev:frontend": "npm run dev:frontend --prefix LIFE-RPG",
+    "install:all": "npm run install:all --prefix LIFE-RPG",
+    "seed": "npm run seed --prefix LIFE-RPG",
+    "build:frontend": "npm run build -w frontend --prefix LIFE-RPG"
+  }
+}

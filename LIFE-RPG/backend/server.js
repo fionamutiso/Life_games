@@ -12,12 +12,27 @@ const taskRoutes = require("./src/routes/taskRoutes");
 const notificationRoutes = require("./src/routes/notificationRoutes");
 const { startSchedulers } = require("./src/utils/scheduler");
 
+function corsAllowedOrigins() {
+  const raw = process.env.CORS_ORIGIN;
+  const fallback = ["http://localhost:5173", "http://localhost:5174"];
+  if (!raw || !String(raw).trim()) return fallback;
+  return String(raw)
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
 const app = express();
 
 app.use(helmet());
 app.use(
   cors({
-    origin: process.env.CORS_ORIGIN || "http://localhost:5173",
+    origin(origin, callback) {
+      const allowed = corsAllowedOrigins();
+      if (!origin) return callback(null, true);
+      if (allowed.includes(origin)) return callback(null, true);
+      return callback(null, false);
+    },
     credentials: true,
   })
 );

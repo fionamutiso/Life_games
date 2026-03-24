@@ -20,7 +20,7 @@ export function LoginPage() {
     setLoading(true);
     try {
       const res = await authLogin({
-        email,
+        email: email.trim(),
         password,
         timezoneOffsetMinutes: new Date().getTimezoneOffset(),
       });

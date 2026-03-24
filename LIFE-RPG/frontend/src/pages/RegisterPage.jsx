@@ -19,8 +19,8 @@ export function RegisterPage() {
     setLoading(true);
     try {
       const res = await authRegister({
-        email,
-        username,
+        email: email.trim(),
+        username: username.trim(),
         password,
         timezoneOffsetMinutes: new Date().getTimezoneOffset(),
       });
