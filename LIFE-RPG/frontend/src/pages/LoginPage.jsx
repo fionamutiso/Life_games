@@ -79,9 +79,7 @@ export function LoginPage() {
             </Link>
           </div>
 
-          <div className="text-center text-xs opacity-60">
-            Demo seed (optional): <span className="font-mono">demo@liferpg.app</span> / <span className="font-mono">Password123!</span>
-          </div>
+          {/* Demo credentials intentionally not shown in production UI. */}
         </motion.div>
       </div>
     </div>
