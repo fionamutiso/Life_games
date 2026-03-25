@@ -14,7 +14,13 @@ const { startSchedulers } = require("./src/utils/scheduler");
 
 function corsAllowedOrigins() {
   const raw = process.env.CORS_ORIGIN;
-  const fallback = ["http://localhost:5173", "http://localhost:5174"];
+  // When CORS_ORIGIN isn't provided (common during first deploy),
+  // allow local dev plus your Vercel frontend origin.
+  const fallback = [
+    "https://life-games-so94.vercel.app",
+    "http://localhost:5173",
+    "http://localhost:5174",
+  ];
   if (!raw || !String(raw).trim()) return fallback;
   return String(raw)
     .split(",")
