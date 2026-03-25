@@ -37,9 +37,13 @@ app.use(
       const allowed = corsAllowedOrigins();
       if (!origin) return callback(null, true);
       if (allowed.includes(origin)) return callback(null, true);
+      // Allow Vercel preview deployments too (often different `*.vercel.app` subdomains).
+      if (String(origin).endsWith(".vercel.app")) return callback(null, true);
       return callback(null, false);
     },
     credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
 app.use(express.json({ limit: "1mb" }));

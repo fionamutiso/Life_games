@@ -1,7 +1,22 @@
-const API_BASE =
-  import.meta.env.VITE_API_BASE ||
-  import.meta.env.VITE_API_URL ||
-  "http://localhost:4000";
+function pickApiBase(raw) {
+  const candidates = String(raw || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (!candidates.length) return "http://localhost:4000";
+
+  // If we're on localhost, prefer the first candidate; otherwise prefer the first non-localhost candidate.
+  const host = typeof window !== "undefined" ? window.location.hostname : "";
+  const isLocal = host === "localhost" || host === "127.0.0.1";
+  return (
+    candidates.find((c) => (isLocal ? true : !c.includes("localhost") && !c.includes("127.0.0.1"))) ||
+    candidates[0]
+  );
+}
+
+const API_BASE = pickApiBase(
+  import.meta.env.VITE_API_BASE || import.meta.env.VITE_API_URL || "http://localhost:4000"
+);
 
 export class ApiError extends Error {
   constructor(message, status, data) {
